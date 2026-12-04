@@ -164,6 +164,25 @@ export const DayOfWeek = {
 } as const;
 export type DayOfWeek = (typeof DayOfWeek)[keyof typeof DayOfWeek] | (string & {});
 
+/** What kind of fill this is. */
+export const FillType = {
+  /** Fills that predate this field. Use `is_liquidation` for those */
+  UNSPECIFIED: "UNSPECIFIED",
+  /** A normal trade. Also covers derisk fills and the counterparty of a liquidation */
+  TRADE: "TRADE",
+  /** The account was liquidated. Set on the liquidated account's fills only */
+  LIQUIDATION: "LIQUIDATION",
+  /** A dust position closed against GRVT on a live instrument */
+  POSITION_DUST_SETTLEMENT: "POSITION_DUST_SETTLEMENT",
+  /** A position closed against GRVT on a delisted instrument */
+  DELISTING_SETTLEMENT: "DELISTING_SETTLEMENT",
+  /** Dust spot balances converted against GRVT */
+  SPOT_DUST_SETTLEMENT: "SPOT_DUST_SETTLEMENT",
+  /** A spot conversion that repays a borrowed balance, manual or automatic, including the auto-exchange of an account under maintenance margin */
+  REPAYMENT_SETTLEMENT: "REPAYMENT_SETTLEMENT",
+} as const;
+export type FillType = (typeof FillType)[keyof typeof FillType] | (string & {});
+
 /** Specifies different methods of aggregating historical funding rates */
 export const FundingRateAggregationType = {
   /** Default value -- one record returned per funding interval. Query instruments endpoint to learn funding interval of each instrument. */
@@ -731,6 +750,15 @@ export const ENUM_CODES = {
     FRIDAY: 5,
     SATURDAY: 6,
     SUNDAY: 7,
+  },
+  FillType: {
+    UNSPECIFIED: 0,
+    TRADE: 1,
+    LIQUIDATION: 2,
+    POSITION_DUST_SETTLEMENT: 3,
+    DELISTING_SETTLEMENT: 4,
+    SPOT_DUST_SETTLEMENT: 5,
+    REPAYMENT_SETTLEMENT: 6,
   },
   FundingRateAggregationType: {
     FUNDING_INTERVAL: 1,

@@ -794,6 +794,7 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
     ["repayment_scenario", "rs"],
     ["rfq_id", "ri"],
     ["counterparty_type", "ct"],
+    ["fill_type", "ft"],
   ],
   FundingAccountSummary: [
     ["main_account_id", "ma"],

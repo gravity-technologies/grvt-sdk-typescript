@@ -1578,6 +1578,8 @@ export interface Fill {
   rfq_id?: string;
   /** The type of counterparty this fill was matched against (maker quote / resting order / forced-exit netting). Only set for RFQ venue fills; unset otherwise */
   counterparty_type?: e.RfqCounterpartyType;
+  /** The kind of fill: a normal trade, a liquidation, or a settlement against GRVT */
+  fill_type?: e.FillType;
 }
 
 /** The funding account summary, that reports the total equity and spot balances of a funding (main) account */

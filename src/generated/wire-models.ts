@@ -792,6 +792,7 @@ export interface Fill {
   repayment_scenario?: e.RepaymentScenario;
   rfq_id?: string;
   counterparty_type?: e.RfqCounterpartyType;
+  fill_type?: e.FillType;
 }
 export interface FundingAccountSummary {
   main_account_id?: string;

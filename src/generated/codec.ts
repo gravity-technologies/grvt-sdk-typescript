@@ -3835,6 +3835,7 @@ function decodeFill(value: unknown): unknown {
   if (r["repayment_scenario"] === null) throw new TypeError("Fill.repayment_scenario cannot be null");
   if (r["rfq_id"] === null) throw new TypeError("Fill.rfq_id cannot be null");
   if (r["counterparty_type"] === null) throw new TypeError("Fill.counterparty_type cannot be null");
+  if (r["fill_type"] === null) throw new TypeError("Fill.fill_type cannot be null");
   return r;
 }
 
@@ -3894,6 +3895,7 @@ function encodeFill(value: unknown): unknown {
   if (r["repayment_scenario"] === null) throw new TypeError("Fill.repayment_scenario cannot be null");
   if (r["rfq_id"] === null) throw new TypeError("Fill.rfq_id cannot be null");
   if (r["counterparty_type"] === null) throw new TypeError("Fill.counterparty_type cannot be null");
+  if (r["fill_type"] === null) throw new TypeError("Fill.fill_type cannot be null");
   return r;
 }
 

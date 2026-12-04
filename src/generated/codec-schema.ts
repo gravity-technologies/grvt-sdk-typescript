@@ -794,6 +794,7 @@ export const SCHEMA: ModelSchema = {
     repayment_scenario: ["enum", 0, "repayment_scenario", false, false],
     rfq_id: ["primitive", 0, "rfq_id", true, false],
     counterparty_type: ["enum", 0, "counterparty_type", true, false],
+    fill_type: ["enum", 0, "fill_type", true, false],
   },
   FundingAccountSummary: {
     main_account_id: ["primitive", 0, "main_account_id", false, false],
