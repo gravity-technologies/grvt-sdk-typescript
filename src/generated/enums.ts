@@ -398,6 +398,8 @@ export const OrderRejectReason = {
   SFP_POST_ONLY_NOT_ALLOWED: "SFP_POST_ONLY_NOT_ALLOWED",
   /** the order was rejected because its sub account is a vault in single-asset margin mode whose investment currency is not its quote currency, and such a vault... */
   VAULT_NON_QUOTE_INVESTMENT_CURRENCY: "VAULT_NON_QUOTE_INVESTMENT_CURRENCY",
+  /** moving this margin into the isolated position would push the sub account's loan-to-value to the auto-exchange threshold; add collateral or reduce the size */
+  ISOLATED_MARGIN_EXCEEDS_LTV: "ISOLATED_MARGIN_EXCEEDS_LTV",
   /** rfq_id was set on an order whose instrument is not a STABLE_PERP; RFQ is a STABLE_PERP-only product */
   RFQ_ID_REQUIRES_STABLE_PERP: "RFQ_ID_REQUIRES_STABLE_PERP",
   /** is_private = true is not supported yet; private per-RFQ quote pools are post-MVP */
@@ -846,6 +848,7 @@ export const ENUM_CODES = {
     USDC_COLLATERAL_DISABLED: 70,
     SFP_POST_ONLY_NOT_ALLOWED: 71,
     VAULT_NON_QUOTE_INVESTMENT_CURRENCY: 72,
+    ISOLATED_MARGIN_EXCEEDS_LTV: 73,
     RFQ_ID_REQUIRES_STABLE_PERP: 161,
     RFQ_PRIVATE_POOL_NOT_SUPPORTED: 162,
     RFQ_REQUIRES_IOC: 163,

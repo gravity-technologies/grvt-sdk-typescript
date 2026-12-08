@@ -2104,6 +2104,8 @@ export interface SubAccount {
   margin_balance: Decimal;
   /** Whether algo trading is enabled for this sub account */
   algo_trading_enabled: boolean;
+  /** Loan-to-value of the cross wallet, in percent: total borrowed value divided by total collateral value, each adjusted by the auto-exchange fee. */
+  ltv?: Decimal;
 }
 
 /** An asset supported for a given wallet type */

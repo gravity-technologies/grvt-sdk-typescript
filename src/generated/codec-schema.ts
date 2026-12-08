@@ -1057,6 +1057,7 @@ export const SCHEMA: ModelSchema = {
     sub_account_mode: ["enum", 0, "sub_account_mode", false, false],
     margin_balance: ["decimal", 0, "margin_balance", false, false],
     algo_trading_enabled: ["primitive", 0, "algo_trading_enabled", false, false],
+    ltv: ["decimal", 0, "ltv", true, false],
   },
   SupportedAsset: {
     asset_id: ["primitive", 0, "asset_id", false, false],

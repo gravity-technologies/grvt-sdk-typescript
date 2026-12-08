@@ -1055,6 +1055,7 @@ export interface SubAccount {
   sub_account_mode?: e.SubAccountMode;
   margin_balance?: string;
   algo_trading_enabled?: boolean;
+  ltv?: string;
 }
 export interface SupportedAsset {
   asset_id?: number;

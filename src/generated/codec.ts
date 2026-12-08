@@ -5082,6 +5082,10 @@ function decodeSubAccount(value: unknown): unknown {
   r["margin_balance"] = c.decimal(r["margin_balance"]);
   if (!Object.hasOwn(r, "algo_trading_enabled")) throw new TypeError("SubAccount.algo_trading_enabled is required");
   if (r["algo_trading_enabled"] === null) throw new TypeError("SubAccount.algo_trading_enabled cannot be null");
+  if (r["ltv"] === null) throw new TypeError("SubAccount.ltv cannot be null");
+  if (Object.hasOwn(r, "ltv")) {
+    r["ltv"] = c.decimal(r["ltv"]);
+  }
   return r;
 }
 
@@ -5128,6 +5132,7 @@ function encodeSubAccount(value: unknown): unknown {
   if (r["margin_balance"] === null) throw new TypeError("SubAccount.margin_balance cannot be null");
   if (!Object.hasOwn(r, "algo_trading_enabled")) throw new TypeError("SubAccount.algo_trading_enabled is required");
   if (r["algo_trading_enabled"] === null) throw new TypeError("SubAccount.algo_trading_enabled cannot be null");
+  if (r["ltv"] === null) throw new TypeError("SubAccount.ltv cannot be null");
   return r;
 }
 

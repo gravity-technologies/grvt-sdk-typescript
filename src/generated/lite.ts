@@ -1057,6 +1057,7 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
     ["sub_account_mode", "sa1"],
     ["margin_balance", "mb"],
     ["algo_trading_enabled", "at"],
+    ["ltv", "l"],
   ],
   SupportedAsset: [
     ["asset_id", "ai"],
