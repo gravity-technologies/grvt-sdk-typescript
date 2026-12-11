@@ -50,7 +50,6 @@ export interface AlgoOrderState {
   reject_reason?: e.OrderRejectReason;
   traded_size?: string;
   avg_fill_price?: string;
-  trigger_time?: string;
   update_time?: string;
   chase?: ChaseOrderState;
   last_sub_order_id?: string;

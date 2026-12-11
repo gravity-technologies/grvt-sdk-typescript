@@ -106,8 +106,6 @@ export interface AlgoOrderState {
   traded_size: Decimal;
   /** The average fill price across all sub-orders */
   avg_fill_price: Decimal;
-  /** Time at which the algo order was triggered in unix nanoseconds, 0 if not triggered yet */
-  trigger_time?: Timestamp;
   /** Time at which the algo order was updated by GRVT in unix nanoseconds */
   update_time: Timestamp;
   /** Chase order state. Set only when the algo order type is CHASE */

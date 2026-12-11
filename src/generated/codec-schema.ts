@@ -52,7 +52,6 @@ export const SCHEMA: ModelSchema = {
     reject_reason: ["enum", 0, "reject_reason", false, false],
     traded_size: ["decimal", 0, "traded_size", false, false],
     avg_fill_price: ["decimal", 0, "avg_fill_price", false, false],
-    trigger_time: ["timestamp", 0, "trigger_time", true, false],
     update_time: ["timestamp", 0, "update_time", false, false],
     chase: ["ChaseOrderState", 0, "chase", true, false],
     last_sub_order_id: ["primitive", 0, "last_sub_order_id", false, false],

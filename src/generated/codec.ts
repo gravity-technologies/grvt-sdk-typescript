@@ -230,10 +230,6 @@ function decodeAlgoOrderState(value: unknown): unknown {
   if (!Object.hasOwn(r, "avg_fill_price")) throw new TypeError("AlgoOrderState.avg_fill_price is required");
   if (r["avg_fill_price"] === null) throw new TypeError("AlgoOrderState.avg_fill_price cannot be null");
   r["avg_fill_price"] = c.decimal(r["avg_fill_price"]);
-  if (r["trigger_time"] === null) throw new TypeError("AlgoOrderState.trigger_time cannot be null");
-  if (Object.hasOwn(r, "trigger_time")) {
-    r["trigger_time"] = c.timestamp(r["trigger_time"]);
-  }
   if (!Object.hasOwn(r, "update_time")) throw new TypeError("AlgoOrderState.update_time is required");
   if (r["update_time"] === null) throw new TypeError("AlgoOrderState.update_time cannot be null");
   r["update_time"] = c.timestamp(r["update_time"]);
@@ -257,7 +253,6 @@ function encodeAlgoOrderState(value: unknown): unknown {
   if (r["traded_size"] === null) throw new TypeError("AlgoOrderState.traded_size cannot be null");
   if (!Object.hasOwn(r, "avg_fill_price")) throw new TypeError("AlgoOrderState.avg_fill_price is required");
   if (r["avg_fill_price"] === null) throw new TypeError("AlgoOrderState.avg_fill_price cannot be null");
-  if (r["trigger_time"] === null) throw new TypeError("AlgoOrderState.trigger_time cannot be null");
   if (!Object.hasOwn(r, "update_time")) throw new TypeError("AlgoOrderState.update_time is required");
   if (r["update_time"] === null) throw new TypeError("AlgoOrderState.update_time cannot be null");
   if (r["chase"] === null) throw new TypeError("AlgoOrderState.chase cannot be null");
