@@ -168,7 +168,7 @@ export type DayOfWeek = (typeof DayOfWeek)[keyof typeof DayOfWeek] | (string & {
 export const FillType = {
   /** Fills that predate this field. Use `is_liquidation` for those */
   UNSPECIFIED: "UNSPECIFIED",
-  /** A normal trade. Also covers derisk fills and the counterparty of a liquidation */
+  /** A normal trade. Also covers derisk fills */
   TRADE: "TRADE",
   /** The account was liquidated. Set on the liquidated account's fills only */
   LIQUIDATION: "LIQUIDATION",
