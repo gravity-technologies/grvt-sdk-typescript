@@ -124,6 +124,7 @@ export const SCHEMA: ModelSchema = {
     kind: ["enum", 1, "kind", true, true],
     base: ["primitive", 1, "base", true, true],
     quote: ["primitive", 1, "quote", true, true],
+    instruments: ["primitive", 1, "instruments", true, true],
   },
   ApiCancelOnDisconnectRequest: {
     sub_account_id: ["primitive", 0, "sub_account_id", false, false],
@@ -206,6 +207,7 @@ export const SCHEMA: ModelSchema = {
     end_time: ["timestamp", 0, "end_time", true, false],
     limit: ["primitive", 0, "limit", true, false],
     cursor: ["primitive", 0, "cursor", true, false],
+    instruments: ["primitive", 1, "instruments", true, true],
   },
   ApiFillHistoryResponse: {
     result: ["Fill", 1, "result", false, true],
@@ -225,6 +227,7 @@ export const SCHEMA: ModelSchema = {
     kind: ["enum", 1, "kind", true, true],
     base: ["primitive", 1, "base", true, true],
     quote: ["primitive", 1, "quote", true, true],
+    instruments: ["primitive", 1, "instruments", true, true],
   },
   ApiFundingPaymentHistoryResponse: {
     result: ["FundingPayment", 1, "result", false, true],
@@ -375,6 +378,7 @@ export const SCHEMA: ModelSchema = {
     kind: ["enum", 1, "kind", true, true],
     base: ["primitive", 1, "base", true, true],
     quote: ["primitive", 1, "quote", true, true],
+    instruments: ["primitive", 1, "instruments", true, true],
   },
   ApiOpenOrdersResponse: {
     result: ["Order", 1, "result", false, true],
@@ -388,6 +392,7 @@ export const SCHEMA: ModelSchema = {
     end_time: ["timestamp", 0, "end_time", true, false],
     limit: ["primitive", 0, "limit", true, false],
     cursor: ["primitive", 0, "cursor", true, false],
+    instruments: ["primitive", 1, "instruments", true, true],
   },
   ApiOrderHistoryResponse: {
     result: ["Order", 1, "result", false, true],
@@ -439,6 +444,7 @@ export const SCHEMA: ModelSchema = {
     is_long: ["primitive", 0, "is_long", true, false],
     is_short: ["primitive", 0, "is_short", true, false],
     margin_type: ["enum", 1, "margin_type", true, true],
+    instruments: ["primitive", 1, "instruments", true, true],
   },
   ApiPositionHistoryResponse: {
     result: ["ApiPositionHistory", 1, "result", false, true],

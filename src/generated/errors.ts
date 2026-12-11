@@ -320,6 +320,10 @@ export const ErrorCode = {
   INVALID_CANDLESTICK_TYPE_FOR_SPOT: 3042,
   /** 3043 (HTTP 400): Candlestick type not supported for this instrument */
   INVALID_CANDLESTICK_TYPE_FOR_STABLE_PERP: 3043,
+  /** 3050 (HTTP 400): Instruments filter cannot be combined with the instrument, kind, base or quote filters */
+  INSTRUMENTS_FILTER_CONFLICT: 3050,
+  /** 3051 (HTTP 400): Instruments filter has too many instruments */
+  TOO_MANY_INSTRUMENTS: 3051,
   /** 4000 (HTTP 400): Insufficient balance to complete transfer */
   INSUFFICIENT_BALANCE_TO_TRANSFER: 4000,
   /** 4002 (HTTP 400): Transfer failed with an unrefined failure reason, please report to GRVT */
@@ -1580,6 +1584,21 @@ export const ERRORS: readonly ErrorInfo[] = [
     name: "InvalidCandlestickTypeForStablePerp",
     status: 400,
     message: "Candlestick type not supported for this instrument",
+    retryable: false,
+  },
+  {
+    code: 3050,
+    name: "InstrumentsFilterConflict",
+    status: 400,
+    message:
+      "Instruments filter cannot be combined with the instrument, kind, base or quote filters",
+    retryable: false,
+  },
+  {
+    code: 3051,
+    name: "TooManyInstruments",
+    status: 400,
+    message: "Instruments filter has too many instruments",
     retryable: false,
   },
   {

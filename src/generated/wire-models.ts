@@ -122,6 +122,7 @@ export interface ApiCancelAllOrdersRequest {
   kind?: e.Kind[];
   base?: string[];
   quote?: string[];
+  instruments?: string[];
 }
 export interface ApiCancelOnDisconnectRequest {
   sub_account_id?: string;
@@ -204,6 +205,7 @@ export interface ApiFillHistoryRequest {
   end_time?: string;
   limit?: number;
   cursor?: string;
+  instruments?: string[];
 }
 export interface ApiFillHistoryResponse {
   result?: Fill[];
@@ -223,6 +225,7 @@ export interface ApiFundingPaymentHistoryRequest {
   kind?: e.Kind[];
   base?: string[];
   quote?: string[];
+  instruments?: string[];
 }
 export interface ApiFundingPaymentHistoryResponse {
   result?: FundingPayment[];
@@ -373,6 +376,7 @@ export interface ApiOpenOrdersRequest {
   kind?: e.Kind[];
   base?: string[];
   quote?: string[];
+  instruments?: string[];
 }
 export interface ApiOpenOrdersResponse {
   result?: Order[];
@@ -386,6 +390,7 @@ export interface ApiOrderHistoryRequest {
   end_time?: string;
   limit?: number;
   cursor?: string;
+  instruments?: string[];
 }
 export interface ApiOrderHistoryResponse {
   result?: Order[];
@@ -437,6 +442,7 @@ export interface ApiPositionHistoryRequest {
   is_long?: boolean;
   is_short?: boolean;
   margin_type?: e.PositionMarginType[];
+  instruments?: string[];
 }
 export interface ApiPositionHistoryResponse {
   result?: ApiPositionHistory[];

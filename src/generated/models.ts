@@ -250,6 +250,8 @@ export interface ApiCancelAllOrdersRequest {
   base?: string[] | null;
   /** The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be cancelled */
   quote?: string[] | null;
+  /** The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be... */
+  instruments?: string[] | null;
 }
 
 /** Arm, refresh or stop a dead man's switch for one sub-account: if the countdown reaches zero before you call again, the exchange cancels all of that sub-account's open orders. */
@@ -414,6 +416,8 @@ export interface ApiFillHistoryRequest {
   limit?: number;
   /** The cursor to indicate when to start the query from */
   cursor?: string;
+  /** The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be... */
+  instruments?: string[] | null;
 }
 
 /** ApiFillHistoryResponse. */
@@ -452,6 +456,8 @@ export interface ApiFundingPaymentHistoryRequest {
   base?: string[] | null;
   /** The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned */
   quote?: string[] | null;
+  /** The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be... */
+  instruments?: string[] | null;
 }
 
 /** ApiFundingPaymentHistoryResponse. */
@@ -751,6 +757,8 @@ export interface ApiOpenOrdersRequest {
   base?: string[] | null;
   /** The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned */
   quote?: string[] | null;
+  /** The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be... */
+  instruments?: string[] | null;
 }
 
 /** Retrieves all open orders for the account. This may not match new orders in flight. */
@@ -777,6 +785,8 @@ export interface ApiOrderHistoryRequest {
   limit?: number;
   /** The cursor to indicate when to start the query from */
   cursor?: string;
+  /** The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only entries matching the filter will be... */
+  instruments?: string[] | null;
 }
 
 /** ApiOrderHistoryResponse. */
@@ -877,6 +887,8 @@ export interface ApiPositionHistoryRequest {
   is_short?: boolean;
   /** The margin type filter to apply. If nil, this defaults to all margin types. Otherwise, only positions matching the filter will be returned */
   margin_type?: e.PositionMarginType[] | null;
+  /** The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only positions matching the filter will be... */
+  instruments?: string[] | null;
 }
 
 /** ApiPositionHistoryResponse. */

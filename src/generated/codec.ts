@@ -594,6 +594,9 @@ function decodeApiCancelAllOrdersRequest(value: unknown): unknown {
   if (Object.hasOwn(r, "quote")) {
     r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
   }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -610,6 +613,9 @@ function encodeApiCancelAllOrdersRequest(value: unknown): unknown {
   }
   if (Object.hasOwn(r, "quote")) {
     r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
+  }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
   }
   return r;
 }
@@ -984,6 +990,9 @@ function decodeApiFillHistoryRequest(value: unknown): unknown {
   }
   if (r["limit"] === null) throw new TypeError("ApiFillHistoryRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiFillHistoryRequest.cursor cannot be null");
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -1005,6 +1014,9 @@ function encodeApiFillHistoryRequest(value: unknown): unknown {
   if (r["end_time"] === null) throw new TypeError("ApiFillHistoryRequest.end_time cannot be null");
   if (r["limit"] === null) throw new TypeError("ApiFillHistoryRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiFillHistoryRequest.cursor cannot be null");
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -1077,6 +1089,9 @@ function decodeApiFundingPaymentHistoryRequest(value: unknown): unknown {
   if (Object.hasOwn(r, "quote")) {
     r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
   }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -1098,6 +1113,9 @@ function encodeApiFundingPaymentHistoryRequest(value: unknown): unknown {
   }
   if (Object.hasOwn(r, "quote")) {
     r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
+  }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
   }
   return r;
 }
@@ -1837,6 +1855,9 @@ function decodeApiOpenOrdersRequest(value: unknown): unknown {
   if (Object.hasOwn(r, "quote")) {
     r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
   }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -1853,6 +1874,9 @@ function encodeApiOpenOrdersRequest(value: unknown): unknown {
   }
   if (Object.hasOwn(r, "quote")) {
     r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
+  }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
   }
   return r;
 }
@@ -1897,6 +1921,9 @@ function decodeApiOrderHistoryRequest(value: unknown): unknown {
   }
   if (r["limit"] === null) throw new TypeError("ApiOrderHistoryRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiOrderHistoryRequest.cursor cannot be null");
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -1918,6 +1945,9 @@ function encodeApiOrderHistoryRequest(value: unknown): unknown {
   if (r["end_time"] === null) throw new TypeError("ApiOrderHistoryRequest.end_time cannot be null");
   if (r["limit"] === null) throw new TypeError("ApiOrderHistoryRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiOrderHistoryRequest.cursor cannot be null");
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -2132,6 +2162,9 @@ function decodeApiPositionHistoryRequest(value: unknown): unknown {
   if (Object.hasOwn(r, "margin_type")) {
     r["margin_type"] = c.list(r["margin_type"], "enum", 1, c.same);
   }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
+  }
   return r;
 }
 
@@ -2160,6 +2193,9 @@ function encodeApiPositionHistoryRequest(value: unknown): unknown {
   if (r["is_short"] === null) throw new TypeError("ApiPositionHistoryRequest.is_short cannot be null");
   if (Object.hasOwn(r, "margin_type")) {
     r["margin_type"] = c.list(r["margin_type"], "enum", 1, c.same);
+  }
+  if (Object.hasOwn(r, "instruments")) {
+    r["instruments"] = c.list(r["instruments"], "primitive", 1, c.same);
   }
   return r;
 }
