@@ -1726,6 +1726,10 @@ export const SCHEMA: ModelSchema = {
     status: ["primitive", 0, "status", false, false],
     error: ["primitive", 0, "error", false, false],
   },
+  EdgeWalletLoginError: {
+    status: ["primitive", 0, "status", false, false],
+    message: ["primitive", 0, "message", false, false],
+  },
   EdgeWalletLoginRequest: {
     address: ["primitive", 0, "address", false, false],
     signature: ["Signature", 0, "signature", false, false],

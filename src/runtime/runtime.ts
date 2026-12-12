@@ -9,7 +9,7 @@ import { toWire } from "./codec.js";
 // - in sign functions: rt.call (metadata), rt.metadata, rt.signer, rt.clock, rt.nonces, rt.env,
 //   rt.sign (through wire.signInto)
 
-import { LOGIN_PATH, Session } from "./auth.js";
+import { apiKeyLogin, type Login, NO_SESSION, Session, type SessionInfo } from "./auth.js";
 import {
   type ClientOrderIdProvider,
   type Clock,
@@ -59,6 +59,12 @@ export interface ClientOptions {
   apiKey?: string;
   /** Signs orders, transfers and withdrawals. */
   signer?: Signer;
+  /**
+   * Log in with `signer` instead of an API key (default false): the client signs a WalletLogin message on
+   * the first authenticated call and on each renewal. The signer must be the account's wallet. Can't be
+   * combined with `apiKey`.
+   */
+  walletLogin?: boolean;
   /** "rest" (default) or "ws" (lower latency; a drop or timeout is OrderStateUnknown). */
   orderTransport?: OrderTransport;
   /**
@@ -110,6 +116,8 @@ export interface Tables {
   environments: Readonly<Record<string, Environment>>;
   /** Loads the lite field names; needed only by clients with encoding "lite". */
   lite?: () => Promise<LiteCodec>;
+  /** The wallet-login route and its sign function; used by clients with `walletLogin`. */
+  walletLogin?: { spec: RpcSpec; sign: SignFn<any> };
 }
 
 /** A generated sign function: takes the request, returns it signed. */
@@ -253,8 +261,7 @@ export class Runtime {
     if (!Number.isInteger(this.queueSize) || this.queueSize < behavior.QUEUE_SIZE_MIN)
       throw new ConfigError(`queueSize must be an integer of at least ${behavior.QUEUE_SIZE_MIN}`);
     this.session = new Session(
-      options.apiKey,
-      this.env.edgeUrl + LOGIN_PATH,
+      this.chooseLogin(options, tables.walletLogin),
       this.http,
       this.httpAttemptTimeoutMs,
       this.lifetime.signal,
@@ -284,6 +291,33 @@ export class Runtime {
       this.errors,
       wsOpts,
     );
+  }
+
+  /** How the session logs in: with the API key, with the signer's wallet, or not at all. */
+  private chooseLogin(options: ClientOptions, wallet: Tables["walletLogin"]): Login | undefined {
+    if (!options.walletLogin)
+      return options.apiKey === undefined
+        ? undefined
+        : apiKeyLogin(this.env.edgeUrl, options.apiKey);
+    if (options.apiKey !== undefined)
+      throw new ConfigError("pass `apiKey` or `walletLogin`, not both");
+    const signer = this.signer;
+    if (!signer) throw new ConfigError("`walletLogin` needs a `signer`");
+    if (!wallet) throw new ConfigError("`walletLogin` needs the generated wallet-login route");
+    const { spec, sign } = wallet;
+    return {
+      url: restUrl(this.env, spec.gateway, spec.path),
+      rpc: spec.method,
+      body: async () => {
+        const given = { address: signer.address };
+        const params = spec.encode ? spec.encode(given) : toWire(given);
+        return JSON.stringify(await sign(this, params));
+      },
+      // A fresh signature fixes these: an expired one (slow local clock) and a reused nonce, which the edge
+      // also reports when it fails to record the nonce.
+      retryable: (status, message) =>
+        status === 401 && (message === "signature expired" || message === "signature already used"),
+    };
   }
 
   /** The managed socket for a gateway. */
@@ -536,10 +570,15 @@ export class Runtime {
   // -- session ------------------------------------------------------------------------------
 
   async ensureSession(): Promise<void> {
-    if (!this.session.enabled)
-      throw new ConfigError("this call needs a session: pass `apiKey` to the client");
+    if (!this.session.enabled) throw new ConfigError(NO_SESSION);
     await this.session.ensure();
     this.scheduleRotation(0);
+  }
+
+  /** Log in if the session isn't fresh, then return it (headers, account id, funding address). */
+  async sessionInfo(): Promise<SessionInfo> {
+    await this.ensureSession();
+    return this.session.info();
   }
 
   private scheduleRotation(minMs: number): void {

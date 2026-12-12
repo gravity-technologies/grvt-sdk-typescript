@@ -1724,6 +1724,10 @@ export interface EdgeLoginError {
   status?: string;
   error?: string;
 }
+export interface EdgeWalletLoginError {
+  status?: number;
+  message?: string;
+}
 export interface EdgeWalletLoginRequest {
   address?: string;
   signature?: Signature;

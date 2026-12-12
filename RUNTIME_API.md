@@ -214,16 +214,30 @@ export class Grvt extends Api { // every RPC and stream is a Grvt method: client
       errors: ERRORS,
       environments: ENVIRONMENTS,
       lite: () => import("./lite.js").then((m) => m.LITE), // loaded only by lite clients
+      walletLogin: { spec: EDGE_WALLET_LOGIN, sign: signEdgeWalletLogin }, // the contract's signed login route
     }));
   }
+  session(): Promise<SessionInfo>; // runtime.sessionInfo(): ensureSession(), then the current session
   close(): Promise<void>;
 }
 ```
 
-`ClientOptions`: `env`, `apiKey`, `signer`, `orderTransport` (`"rest"` | `"ws"`), `encoding` (`"lite"` (default) |
+`ClientOptions`: `env`, `apiKey`, `signer`, `walletLogin`, `orderTransport` (`"rest"` | `"ws"`), `encoding` (`"lite"` (default) |
 `"full"`, see [Lite encoding](#lite-encoding)), `checkOrders`, `clock`,
 `nonces`, `clientOrderIds`, `http` (HTTP plug-in), `webSocket` (WebSocket factory), `beforeSend`, `onEvent`,
 `httpAttemptTimeoutMs`, `callTimeoutMs`, `wsRequestTimeoutMs`, `queueSize`, `resyncTimeoutMs`, `idleTimeoutMs`.
+
+The session logs in with `apiKey` (`POST /auth/api_key/login`), or, with `walletLogin: true`, by encoding
+`{address: signer.address}` with `Tables.walletLogin.spec`, signing it with `Tables.walletLogin.sign` and posting it
+to that route. Both store the `gravity` cookie and `X-Grvt-Account-Id` and renew the same way. Signing the login
+runs under `httpAttemptTimeoutMs` and the client's lifetime, like the POST: a signer that doesn't answer in time fails
+that login with a `TransportError` (`sent` false), and the next call tries again. `walletLogin` with `apiKey`, or
+without a `signer`, is a `ConfigError` at construction.
+
+`Runtime.sessionInfo()` (the client's `session()`) is the public way to send your own requests on that session:
+it runs `ensureSession()` (`ConfigError` with no login) and returns a frozen `SessionInfo`: `headers` (`Cookie`
+and `X-Grvt-Account-Id`, a copy), `accountId` and `fundingAccountAddress`. The headers' `toJSON` and inspect hook
+are non-enumerable and show the cookie as `<redacted>`, so spreading the headers copies only the two headers.
 
 `CallOptions.timeoutMs` bounds the complete call, including hooks, signing, metadata, authentication, retries and the response;
 it overrides the client's `callTimeoutMs`. `httpAttemptTimeoutMs` caps each HTTP attempt and `wsRequestTimeoutMs` a WebSocket reply

@@ -1,6 +1,8 @@
-// API-key session.
+// Login session.
 //
-// Login: POST {edge}/auth/api_key/login {"api_key": ...}
+// Login, with an API key or a wallet signature:
+//   POST {edge}/auth/api_key/login {"api_key": ...}
+//   POST {edge}/auth/wallet/login {"address": ..., "signature": <WalletLogin by that wallet>}
 //   -> Set-Cookie: gravity=...; Expires=...
 //   -> X-Grvt-Account-Id header, which gateways check as a sticky-session token
 // Both go on every authenticated REST call and on the WS handshake. A WS connection keeps the
@@ -8,7 +10,8 @@
 // Node only: browsers neither expose Set-Cookie nor let code set Cookie headers.
 
 import * as behavior from "../generated/behavior.js";
-import { ApiError, ConfigError } from "./errors.js";
+import { CallDeadline } from "./deadline.js";
+import { ApiError, ConfigError, TransportError } from "./errors.js";
 import type { HttpResponse, HttpTransport } from "./http.js";
 import { logDebug } from "./log.js";
 
@@ -21,8 +24,57 @@ export const DEFAULT_TTL_S = behavior.SESSION_DEFAULT_LIFETIME_MS / 1000;
 export const REFRESH_AT = behavior.SESSION_RENEW_AT;
 const LOGIN_RPC = "auth/api_key/login";
 
+/** How a session logs in: the edge URL, the RPC name for errors, and a fresh request body per login. */
+export interface Login {
+  url: string;
+  rpc: string;
+  body: () => Promise<string>;
+  /** Failed logins that a retry with a fresh body can fix (beyond 5xx and 429, which always retry). */
+  retryable?: (status: number, message: string) => boolean;
+}
+
+/** API-key login. The key stays inside the closure, out of logs and inspect output. */
+export function apiKeyLogin(edgeUrl: string, apiKey: string): Login {
+  return {
+    url: edgeUrl + LOGIN_PATH,
+    rpc: LOGIN_RPC,
+    body: async () => JSON.stringify({ api_key: apiKey }),
+  };
+}
+
+export const NO_SESSION =
+  "this call needs a session: pass `apiKey`, or `walletLogin: true` with a `signer`, to the client";
+
 const nowS = () => Date.now() / 1000;
 const inspectSymbol = Symbol.for("nodejs.util.inspect.custom");
+
+/**
+ * The logged-in session, for requests the SDK doesn't cover (from `client.session()`). `headers` holds the
+ * session cookie, a secret: console.log, util.inspect and JSON.stringify show it as `<redacted>`, but a copy
+ * made with `{...headers}` doesn't.
+ */
+export interface SessionInfo {
+  /** `Cookie` and `X-Grvt-Account-Id`, ready to send. */
+  readonly headers: Readonly<Record<string, string>>;
+  readonly accountId: string | undefined;
+  /** The funding (main) account address the login returned. */
+  readonly fundingAccountAddress: string | undefined;
+}
+
+/** Hides the cookie from JSON.stringify and inspect. On the prototype, not own keys: `Headers` and fetch reject symbol keys. */
+const redactedProto = {
+  toJSON(this: Record<string, string>): Record<string, string> {
+    return { ...this, ...(this.Cookie ? { Cookie: "<redacted>" } : {}) };
+  },
+  [inspectSymbol](this: Record<string, string>): Record<string, string> {
+    return redactedProto.toJSON.call(this);
+  },
+};
+
+/** The headers as plain own keys, with the redacting hooks inherited; `{...headers}` copies only the headers. */
+function redactedHeaders(headers: Record<string, string>): Readonly<Record<string, string>> {
+  return Object.freeze(Object.assign(Object.create(redactedProto), headers));
+}
 
 /** The current login. console.log, util.inspect and JSON.stringify show the cookie as `<redacted>`. */
 export class Session {
@@ -33,21 +85,21 @@ export class Session {
   /** Bumps on every successful login. */
   generation = 0;
   fundingAccountAddress: string | undefined;
-  #apiKey: string | undefined;
+  #login: Login | undefined;
   private inflight: Promise<void> | undefined;
 
+  /** `login` undefined: no session; calls that need one throw ConfigError. */
   constructor(
-    apiKey: string | undefined,
-    private readonly loginUrl: string,
+    login: Login | undefined,
     private readonly http: HttpTransport,
     private readonly attemptTimeoutMs = behavior.HTTP_ATTEMPT_TIMEOUT_MS,
     private readonly signal?: AbortSignal,
   ) {
-    this.#apiKey = apiKey;
+    this.#login = login;
   }
 
   get enabled(): boolean {
-    return this.#apiKey !== undefined;
+    return this.#login !== undefined;
   }
 
   /** What JSON.stringify and console.log show: everything but the cookie value. */
@@ -80,6 +132,15 @@ export class Session {
     return h;
   }
 
+  /** The current session as a SessionInfo; its headers are a copy. */
+  info(): SessionInfo {
+    return Object.freeze({
+      headers: redactedHeaders(this.headers()),
+      accountId: this.accountId,
+      fundingAccountAddress: this.fundingAccountAddress,
+    });
+  }
+
   private fresh(): boolean {
     return this.cookie !== undefined && nowS() < this.refreshDue;
   }
@@ -96,13 +157,35 @@ export class Session {
     return this.inflight;
   }
 
+  /**
+   * The login body, under the same attempt timeout and abort signal as the POST. A wallet signer that never
+   * answers would otherwise hold the shared login, and every authenticated call, forever.
+   */
+  private async body(login: Login): Promise<string> {
+    const deadline = new CallDeadline(this.attemptTimeoutMs, this.signal ? [this.signal] : []);
+    try {
+      return await deadline.wait(login.body());
+    } catch (e) {
+      if (e !== deadline.signal.reason) throw e;
+      throw new TransportError(
+        this.signal?.aborted
+          ? "login cancelled while signing"
+          : `the signer gave no login signature within ${this.attemptTimeoutMs}ms`,
+        login.rpc,
+        false,
+        e,
+      );
+    } finally {
+      deadline.close();
+    }
+  }
+
   private async doLogin(): Promise<void> {
-    const key = this.#apiKey;
-    if (key === undefined)
-      throw new ConfigError("this call needs a session: pass `apiKey` to the client");
+    const login = this.#login;
+    if (login === undefined) throw new ConfigError(NO_SESSION);
     const resp = await this.http.post(
-      this.loginUrl,
-      JSON.stringify({ api_key: key }),
+      login.url,
+      await this.body(login),
       { "Content-Type": "application/json" },
       this.attemptTimeoutMs,
       this.signal,
@@ -110,12 +193,17 @@ export class Session {
     if (resp.status !== 200) {
       let msg = "login failed";
       try {
-        msg = JSON.parse(resp.body)?.error ?? msg;
+        // API-key login replies {"error"}, wallet login {"message"}.
+        const parsed = JSON.parse(resp.body);
+        msg = parsed?.error ?? parsed?.message ?? msg;
       } catch {
         // not JSON
       }
-      // 401/403 are permanent until the user fixes the key; reconnect loops stop on these.
-      throw new ApiError(1000, msg, resp.status, LOGIN_RPC, resp.status >= 500);
+      // 401/403 are permanent until the user fixes the key, so reconnect loops stop on them, unless the
+      // login says a fresh body fixes this one.
+      const retryable =
+        resp.status >= 500 || resp.status === 429 || (login.retryable?.(resp.status, msg) ?? false);
+      throw new ApiError(1000, msg, resp.status, login.rpc, retryable);
     }
     const { cookie, expires } = parseCookie(resp);
     if (!cookie)
@@ -123,7 +211,7 @@ export class Session {
         1000,
         "login response had no gravity cookie (in a browser, Set-Cookie is not readable)",
         resp.status,
-        LOGIN_RPC,
+        login.rpc,
         false,
       );
     let funding: string | undefined;

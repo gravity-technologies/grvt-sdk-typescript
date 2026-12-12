@@ -3440,6 +3440,14 @@ export interface EdgeLoginError {
   error: string;
 }
 
+/** EdgeWalletLoginError. */
+export interface EdgeWalletLoginError {
+  /** HTTP status code, repeated in the body. */
+  status: number;
+  /** Human-readable reason. */
+  message: string;
+}
+
 /** EdgeWalletLoginRequest. */
 export interface EdgeWalletLoginRequest {
   /** Wallet address being logged in. */

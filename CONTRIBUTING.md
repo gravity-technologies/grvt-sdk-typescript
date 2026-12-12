@@ -39,7 +39,7 @@ src/runtime/            hand-written runtime
   ws.ts                 one managed socket per gateway; Subscription
   protocol.ts           sans-IO state: request table, sequencer, backoff (unit-tested)
   rest.ts, http.ts      REST calls with read retries; HTTP plug-in (global fetch)
-  auth.ts               api-key login, gravity cookie + X-Grvt-Account-Id, re-login at 80% of lifetime
+  auth.ts               api-key or wallet login, gravity cookie + X-Grvt-Account-Id, re-login at 80% of lifetime
   signing/              EIP-712 for generated types, Signer + PrivateKeySigner, wire transforms,
                         secp256k1 (@noble/curves), keccak256 (own)
   hooks.ts, log.ts      beforeSend / onEvent; GRVT_LOG=debug with redaction

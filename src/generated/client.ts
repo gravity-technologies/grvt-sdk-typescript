@@ -3,16 +3,17 @@
 
 // Grvt: one client per account and environment, every RPC and stream a method (client.createOrder, ...).
 
-import { type ClientOptions, Runtime } from "../runtime/index.js";
+import { type ClientOptions, Runtime, type SessionInfo } from "../runtime/index.js";
 import { Api } from "./api.js";
 import { ERRORS } from "./errors.js";
-import { ENVIRONMENTS } from "./specs.js";
+import { signEdgeWalletLogin } from "./signing.js";
+import { EDGE_WALLET_LOGIN, ENVIRONMENTS } from "./specs.js";
 
 /**
  * Grvt client. The options pick the environment ("testnet" default, "production" or a custom Environment),
- * api key (logs in on the first authenticated call), signer (orders, transfers, withdrawals), order
- * transport ("rest" or "ws"), wire encoding ("lite" by default, or "full") and hooks. Call close() when done: open
- * sockets keep a Node process alive.
+ * api key or wallet login (logs in on the first authenticated call), signer (orders, transfers, withdrawals),
+ * order transport ("rest" or "ws"), wire encoding ("lite" by default, or "full") and hooks. Call close() when
+ * done: open sockets keep a Node process alive.
  */
 export class Grvt extends Api {
   constructor(options: ClientOptions = {}) {
@@ -22,8 +23,20 @@ export class Grvt extends Api {
         environments: ENVIRONMENTS,
         // Loaded only when a client uses encoding "lite".
         lite: () => import("./lite.js").then((m) => m.LITE),
+        // Used by clients with walletLogin.
+        walletLogin: { spec: EDGE_WALLET_LOGIN, sign: signEdgeWalletLogin },
       }),
     );
+  }
+
+  /**
+   * The logged-in session, for requests the SDK doesn't cover: logs in first if the session isn't fresh,
+   * like any private call. Call it before each such request rather than keeping the headers, since the
+   * client renews the session. The headers carry the session secret. Throws ConfigError with no apiKey
+   * or walletLogin.
+   */
+  session(): Promise<SessionInfo> {
+    return this.runtime.sessionInfo();
   }
 
   /** Close both sockets and stop background timers. Pending writes become OrderStateUnknown. */

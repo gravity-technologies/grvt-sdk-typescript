@@ -8348,6 +8348,26 @@ function encodeEdgeLoginError(value: unknown): unknown {
   return r;
 }
 
+function decodeEdgeWalletLoginError(value: unknown): unknown {
+  if (value === null || value === undefined) return value;
+  const r = c.object(value, "EdgeWalletLoginError");
+  if (!Object.hasOwn(r, "status")) throw new TypeError("EdgeWalletLoginError.status is required");
+  if (r["status"] === null) throw new TypeError("EdgeWalletLoginError.status cannot be null");
+  if (!Object.hasOwn(r, "message")) throw new TypeError("EdgeWalletLoginError.message is required");
+  if (r["message"] === null) throw new TypeError("EdgeWalletLoginError.message cannot be null");
+  return r;
+}
+
+function encodeEdgeWalletLoginError(value: unknown): unknown {
+  if (value === null || value === undefined) return value;
+  const r = c.object(value, "EdgeWalletLoginError");
+  if (!Object.hasOwn(r, "status")) throw new TypeError("EdgeWalletLoginError.status is required");
+  if (r["status"] === null) throw new TypeError("EdgeWalletLoginError.status cannot be null");
+  if (!Object.hasOwn(r, "message")) throw new TypeError("EdgeWalletLoginError.message is required");
+  if (r["message"] === null) throw new TypeError("EdgeWalletLoginError.message cannot be null");
+  return r;
+}
+
 function decodeEdgeWalletLoginRequest(value: unknown): unknown {
   if (value === null || value === undefined) return value;
   const r = c.object(value, "EdgeWalletLoginRequest");
@@ -8650,6 +8670,7 @@ const DECODERS: Record<string, Fn> = Object.assign(Object.create(null) as Record
   EdgeApiKeyLoginRequest: decodeEdgeApiKeyLoginRequest,
   EdgeLoginResponse: decodeEdgeLoginResponse,
   EdgeLoginError: decodeEdgeLoginError,
+  EdgeWalletLoginError: decodeEdgeWalletLoginError,
   EdgeWalletLoginRequest: decodeEdgeWalletLoginRequest,
   EdgeWalletLoginResponse: decodeEdgeWalletLoginResponse,
 });
@@ -8918,6 +8939,7 @@ const ENCODERS: Record<string, Fn> = Object.assign(Object.create(null) as Record
   EdgeApiKeyLoginRequest: encodeEdgeApiKeyLoginRequest,
   EdgeLoginResponse: encodeEdgeLoginResponse,
   EdgeLoginError: encodeEdgeLoginError,
+  EdgeWalletLoginError: encodeEdgeWalletLoginError,
   EdgeWalletLoginRequest: encodeEdgeWalletLoginRequest,
   EdgeWalletLoginResponse: encodeEdgeWalletLoginResponse,
 });

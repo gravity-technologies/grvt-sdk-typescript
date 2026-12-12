@@ -91,6 +91,7 @@
   "test/shared.ts",
   "test/signing-cases.test.ts",
   "test/smoke.test.ts",
+  "test/wallet-login.test.ts",
   "test/ws.test.ts",
   "tsconfig.build.json",
   "tsconfig.example.json",

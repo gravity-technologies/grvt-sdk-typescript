@@ -50,7 +50,9 @@ await client.close();
 Three credentials, each needed only for private calls:
 
 - **API key** (`apiKey`): logs the client in. Setting it is all you do; the client logs in on the first
-  private call and renews the session itself.
+  private call and renews the session itself. For an account with no API key, pass `walletLogin: true`
+  instead: the client logs in by signing with `signer`, which must then be the account's wallet. For an
+  endpoint the SDK doesn't cover, `await client.session()` returns the session headers to send (a secret).
 - **Signing key** (`signer`): the private key of the wallet tied to that API key. It signs orders, transfers
   and withdrawals.
 - **Sub-account ID**: the number of the trading account that holds your orders and positions. Pass it as

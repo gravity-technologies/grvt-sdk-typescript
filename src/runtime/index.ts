@@ -1,6 +1,6 @@
 // Everything generated code and users need from the hand-written runtime (see RUNTIME_API.md).
 
-export { ACCOUNT_HEADER, COOKIE_NAME, parseCookie, Session } from "./auth.js";
+export { ACCOUNT_HEADER, COOKIE_NAME, parseCookie, Session, type SessionInfo } from "./auth.js";
 export {
   type ClientOrderIdProvider,
   type Clock,
