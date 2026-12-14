@@ -506,6 +506,16 @@ export const ErrorCode = {
   VALUE_OVERFLOW: 7812,
   /** 7901 (HTTP 400): Trading coupons move only by an adjustment or a liquidation. */
   TRADING_COUPON_NOT_TRANSFERABLE: 7901,
+  /** 7920 (HTTP 503): Algo orders are currently disabled */
+  ALGO_ORDER_DISABLED: 7920,
+  /** 7921 (HTTP 503): Chase orders are currently disabled */
+  CHASE_ORDER_DISABLED: 7921,
+  /** 7922 (HTTP 503): Chase orders are currently disabled for stable perpetuals */
+  CHASE_ORDER_STABLE_PERP_DISABLED: 7922,
+  /** 7923 (HTTP 403): Algo trading is not enabled for this sub account. Enable algo trading before creating an algo order */
+  ALGO_TRADING_NOT_ENABLED: 7923,
+  /** 7924 (HTTP 400): Algo order ID should be empty when creating an algo order */
+  ALGO_ORDER_ID_SHOULD_BE_EMPTY: 7924,
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 
@@ -2254,6 +2264,42 @@ export const ERRORS: readonly ErrorInfo[] = [
     name: "TradingCouponNotTransferable",
     status: 400,
     message: "Trading coupons move only by an adjustment or a liquidation.",
+    retryable: false,
+  },
+  {
+    code: 7920,
+    name: "AlgoOrderDisabled",
+    status: 503,
+    message: "Algo orders are currently disabled",
+    retryable: true,
+  },
+  {
+    code: 7921,
+    name: "ChaseOrderDisabled",
+    status: 503,
+    message: "Chase orders are currently disabled",
+    retryable: true,
+  },
+  {
+    code: 7922,
+    name: "ChaseOrderStablePerpDisabled",
+    status: 503,
+    message: "Chase orders are currently disabled for stable perpetuals",
+    retryable: true,
+  },
+  {
+    code: 7923,
+    name: "AlgoTradingNotEnabled",
+    status: 403,
+    message:
+      "Algo trading is not enabled for this sub account. Enable algo trading before creating an algo order",
+    retryable: false,
+  },
+  {
+    code: 7924,
+    name: "AlgoOrderIDShouldBeEmpty",
+    status: 400,
+    message: "Algo order ID should be empty when creating an algo order",
     retryable: false,
   },
 ];
