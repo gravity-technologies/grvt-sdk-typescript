@@ -740,6 +740,7 @@ export const SCHEMA: ModelSchema = {
     spot_taker_fee: ["primitive", 0, "spot_taker_fee", false, false],
     spot_maker_fee: ["primitive", 0, "spot_maker_fee", false, false],
     spot_borrow_configs: ["ApiSpotBorrowConfig", 1, "spot_borrow_configs", false, true],
+    algo_chase_bbo_fee: ["primitive", 0, "algo_chase_bbo_fee", true, false],
   },
   CurrencyDetail: {
     id: ["primitive", 0, "id", false, false],

@@ -738,6 +738,7 @@ export interface ClientTier {
   spot_taker_fee?: number;
   spot_maker_fee?: number;
   spot_borrow_configs?: ApiSpotBorrowConfig[];
+  algo_chase_bbo_fee?: number;
 }
 export interface CurrencyDetail {
   id?: number;

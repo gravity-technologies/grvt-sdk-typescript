@@ -741,6 +741,7 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
     ["spot_taker_fee", "st"],
     ["spot_maker_fee", "sm"],
     ["spot_borrow_configs", "sb", "ApiSpotBorrowConfig"],
+    ["algo_chase_bbo_fee", "ac"],
   ],
   CurrencyDetail: [
     ["id", "i"],

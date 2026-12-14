@@ -3633,6 +3633,7 @@ function decodeClientTier(value: unknown): unknown {
   if (r["spot_maker_fee"] === null) throw new TypeError("ClientTier.spot_maker_fee cannot be null");
   if (!Object.hasOwn(r, "spot_borrow_configs")) throw new TypeError("ClientTier.spot_borrow_configs is required");
   r["spot_borrow_configs"] = c.list(r["spot_borrow_configs"], "ApiSpotBorrowConfig", 1, decodeApiSpotBorrowConfig);
+  if (r["algo_chase_bbo_fee"] === null) throw new TypeError("ClientTier.algo_chase_bbo_fee cannot be null");
   return r;
 }
 
@@ -3655,6 +3656,7 @@ function encodeClientTier(value: unknown): unknown {
   if (r["spot_maker_fee"] === null) throw new TypeError("ClientTier.spot_maker_fee cannot be null");
   if (!Object.hasOwn(r, "spot_borrow_configs")) throw new TypeError("ClientTier.spot_borrow_configs is required");
   r["spot_borrow_configs"] = c.list(r["spot_borrow_configs"], "ApiSpotBorrowConfig", 1, encodeApiSpotBorrowConfig);
+  if (r["algo_chase_bbo_fee"] === null) throw new TypeError("ClientTier.algo_chase_bbo_fee cannot be null");
   return r;
 }
 

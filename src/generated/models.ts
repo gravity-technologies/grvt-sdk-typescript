@@ -1471,6 +1471,8 @@ export interface ClientTier {
   spot_maker_fee: number;
   /** Per-currency borrow & collateral limits for this tier. Populated only in the funding_account_summary response; empty in raw config contexts. */
   spot_borrow_configs: ApiSpotBorrowConfig[] | null;
+  /** Flat maker fee rate of a chase algo order in Best Bid/Ask mode, in centi-beeps. */
+  algo_chase_bbo_fee?: number;
 }
 
 /** CurrencyDetail. */
