@@ -402,6 +402,8 @@ export const OrderRejectReason = {
   ISOLATED_MARGIN_EXCEEDS_LTV: "ISOLATED_MARGIN_EXCEEDS_LTV",
   /** the sub-order of a chase algo order was cancelled by a re-price, which replaced it with a new sub-order at an updated price. Whatever it had traded before... */
   ORDER_REPRICED: "ORDER_REPRICED",
+  /** the sub-order of an algo order was cancelled because its algo order ended: it was cancelled, it expired, it was filled, or Gravity cancelled it */
+  ALGO_ORDER_CANCEL: "ALGO_ORDER_CANCEL",
   /** rfq_id was set on an order whose instrument is not a STABLE_PERP; RFQ is a STABLE_PERP-only product */
   RFQ_ID_REQUIRES_STABLE_PERP: "RFQ_ID_REQUIRES_STABLE_PERP",
   /** is_private = true is not supported yet; private per-RFQ quote pools are post-MVP */
@@ -852,6 +854,7 @@ export const ENUM_CODES = {
     VAULT_NON_QUOTE_INVESTMENT_CURRENCY: 72,
     ISOLATED_MARGIN_EXCEEDS_LTV: 73,
     ORDER_REPRICED: 74,
+    ALGO_ORDER_CANCEL: 75,
     RFQ_ID_REQUIRES_STABLE_PERP: 161,
     RFQ_PRIVATE_POOL_NOT_SUPPORTED: 162,
     RFQ_REQUIRES_IOC: 163,
