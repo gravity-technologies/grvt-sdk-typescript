@@ -438,6 +438,8 @@ export const ErrorCode = {
   DELIST_POSITION_OPEN_BLOCKED: 7304,
   /** 7306 (HTTP 400): Order creation is temporarily blocked during the corporate action / maintenance window */
   MAINTENANCE_CREATE_ORDER_BLOCKED: 7306,
+  /** 7307 (HTTP 400): Order creation is blocked: this instrument has reached its open-interest cap. Only position-reducing orders (`reduce_only` as true) are... */
+  OPEN_INTEREST_CAP_EXCEEDED: 7307,
   /** 7450 (HTTP 400): Add margin failed */
   ADD_MARGIN_FAILED: 7450,
   /** 7451 (HTTP 400): Add margin to empty position */
@@ -516,6 +518,14 @@ export const ErrorCode = {
   ALGO_TRADING_NOT_ENABLED: 7923,
   /** 7924 (HTTP 400): Algo order ID should be empty when creating an algo order */
   ALGO_ORDER_ID_SHOULD_BE_EMPTY: 7924,
+  /** 7925 (HTTP 400): Invalid max chase distance. It must be at least one tick, a multiple of the tick size, and within the allowed share of the mark price */
+  CHASE_MAX_DISTANCE_INVALID: 7925,
+  /** 7926 (HTTP 400): Max algo orders per instrument and direction exceeded for this account */
+  MAX_ALGO_ORDERS_PER_INSTRUMENT_EXCEED: 7926,
+  /** 7927 (HTTP 429): Max algo orders exceeded for this account */
+  MAX_ALGO_ORDERS_EXCEEDED: 7927,
+  /** 7928 (HTTP 503): Algo orders are temporarily at capacity. Please try again later */
+  ALGO_ORDER_CAPACITY_REACHED: 7928,
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 
@@ -2025,6 +2035,14 @@ export const ERRORS: readonly ErrorInfo[] = [
     retryable: false,
   },
   {
+    code: 7307,
+    name: "OpenInterestCapExceeded",
+    status: 400,
+    message:
+      "Order creation is blocked: this instrument has reached its open-interest cap. Only position-reducing orders (`reduce_only` as true) are allowed until open interest falls back below the cap.",
+    retryable: false,
+  },
+  {
     code: 7450,
     name: "AddMarginFailed",
     status: 400,
@@ -2301,5 +2319,34 @@ export const ERRORS: readonly ErrorInfo[] = [
     status: 400,
     message: "Algo order ID should be empty when creating an algo order",
     retryable: false,
+  },
+  {
+    code: 7925,
+    name: "ChaseMaxDistanceInvalid",
+    status: 400,
+    message:
+      "Invalid max chase distance. It must be at least one tick, a multiple of the tick size, and within the allowed share of the mark price",
+    retryable: false,
+  },
+  {
+    code: 7926,
+    name: "MaxAlgoOrdersPerInstrumentExceed",
+    status: 400,
+    message: "Max algo orders per instrument and direction exceeded for this account",
+    retryable: false,
+  },
+  {
+    code: 7927,
+    name: "MaxAlgoOrdersExceeded",
+    status: 429,
+    message: "Max algo orders exceeded for this account",
+    retryable: false,
+  },
+  {
+    code: 7928,
+    name: "AlgoOrderCapacityReached",
+    status: 503,
+    message: "Algo orders are temporarily at capacity. Please try again later",
+    retryable: true,
   },
 ];
