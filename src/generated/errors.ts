@@ -158,6 +158,8 @@ export const ErrorCode = {
   NEW_LEVERAGE_BELOW_MINIMUM: 2107,
   /** 2108 (HTTP 400): Attempted to set leverage above maximum */
   NEW_LEVERAGE_ABOVE_MAXIMUM: 2108,
+  /** 2109 (HTTP 400): Margin type change failed, has open algo orders for this instrument */
+  MARGIN_TYPE_CHANGE_FAILED_HAS_OPEN_ALGO_ORDERS: 2109,
   /** 2110 (HTTP 400): Invalid trigger by */
   INVALID_TRIGGER_BY: 2110,
   /** 2111 (HTTP 400): Unsupported trigger by */
@@ -528,6 +530,8 @@ export const ErrorCode = {
   ALGO_ORDER_CAPACITY_REACHED: 7928,
   /** 7929 (HTTP 400): Either algo order ID or client order ID must be supplied */
   INVALID_ALGO_ORDER_ID: 7929,
+  /** 7931 (HTTP 400): This order belongs to an algo order and cannot be cancelled on its own. Cancel the algo order instead */
+  CANNOT_CANCEL_ALGO_SUB_ORDER: 7931,
   /** 7932 (HTTP 400): Algo order ID should be supplied for algo sub order history */
   ALGO_ORDER_ID_SHOULD_BE_SUPPLIED: 7932,
 } as const;
@@ -1050,6 +1054,13 @@ export const ERRORS: readonly ErrorInfo[] = [
     name: "NewLeverageAboveMaximum",
     status: 400,
     message: "Attempted to set leverage above maximum",
+    retryable: false,
+  },
+  {
+    code: 2109,
+    name: "MarginTypeChangeFailedHasOpenAlgoOrders",
+    status: 400,
+    message: "Margin type change failed, has open algo orders for this instrument",
     retryable: false,
   },
   {
@@ -2358,6 +2369,14 @@ export const ERRORS: readonly ErrorInfo[] = [
     name: "InvalidAlgoOrderID",
     status: 400,
     message: "Either algo order ID or client order ID must be supplied",
+    retryable: false,
+  },
+  {
+    code: 7931,
+    name: "CannotCancelAlgoSubOrder",
+    status: 400,
+    message:
+      "This order belongs to an algo order and cannot be cancelled on its own. Cancel the algo order instead",
     retryable: false,
   },
   {
