@@ -4025,6 +4025,8 @@ function decodeFundingPayment(value: unknown): unknown {
   r["amount"] = c.decimal(r["amount"]);
   if (!Object.hasOwn(r, "tx_id")) throw new TypeError("FundingPayment.tx_id is required");
   if (r["tx_id"] === null) throw new TypeError("FundingPayment.tx_id cannot be null");
+  if (!Object.hasOwn(r, "funding_type")) throw new TypeError("FundingPayment.funding_type is required");
+  if (r["funding_type"] === null) throw new TypeError("FundingPayment.funding_type cannot be null");
   return r;
 }
 
@@ -4043,6 +4045,8 @@ function encodeFundingPayment(value: unknown): unknown {
   if (r["amount"] === null) throw new TypeError("FundingPayment.amount cannot be null");
   if (!Object.hasOwn(r, "tx_id")) throw new TypeError("FundingPayment.tx_id is required");
   if (r["tx_id"] === null) throw new TypeError("FundingPayment.tx_id cannot be null");
+  if (!Object.hasOwn(r, "funding_type")) throw new TypeError("FundingPayment.funding_type is required");
+  if (r["funding_type"] === null) throw new TypeError("FundingPayment.funding_type cannot be null");
   return r;
 }
 

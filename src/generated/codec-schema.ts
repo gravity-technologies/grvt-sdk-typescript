@@ -825,6 +825,7 @@ export const SCHEMA: ModelSchema = {
     currency: ["primitive", 0, "currency", false, false],
     amount: ["decimal", 0, "amount", false, false],
     tx_id: ["primitive", 0, "tx_id", false, false],
+    funding_type: ["enum", 0, "funding_type", false, false],
   },
   FuturesWalletAssets: {
     mode: ["enum", 0, "mode", false, false],

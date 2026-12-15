@@ -1640,6 +1640,8 @@ export interface FundingPayment {
   amount: Decimal;
   /** The transaction ID of the funding payment. */
   tx_id: string;
+  /** REGULAR for interval funding; SPECIAL for a cash dividend settled through funding, as Binance's special funding fee. */
+  funding_type: e.FundingType;
 }
 
 /** Supported assets for a futures wallet mode */

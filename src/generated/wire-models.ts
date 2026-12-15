@@ -823,6 +823,7 @@ export interface FundingPayment {
   currency?: string;
   amount?: string;
   tx_id?: string;
+  funding_type?: e.FundingType;
 }
 export interface FuturesWalletAssets {
   mode?: e.SubAccountMode;

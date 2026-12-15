@@ -825,6 +825,7 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
     ["currency", "c"],
     ["amount", "a"],
     ["tx_id", "ti"],
+    ["funding_type", "ft"],
   ],
   FuturesWalletAssets: [
     ["mode", "m"],

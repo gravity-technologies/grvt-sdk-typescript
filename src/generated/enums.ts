@@ -198,6 +198,15 @@ export type FundingRateAggregationType =
   | (typeof FundingRateAggregationType)[keyof typeof FundingRateAggregationType]
   | (string & {});
 
+/** Kind of a funding payment record */
+export const FundingType = {
+  /** Regular funding for the funding interval */
+  REGULAR: "REGULAR",
+  /** Special funding, as Binance names it: a cash dividend, longs receive it, shorts pay it */
+  SPECIAL: "SPECIAL",
+} as const;
+export type FundingType = (typeof FundingType)[keyof typeof FundingType] | (string & {});
+
 /** InstrumentSettlementPeriod. */
 export const InstrumentSettlementPeriod = {
   /** Instrument settles through perpetual funding cycles */
@@ -772,6 +781,7 @@ export const ENUM_CODES = {
     FOUR_HOURLY: 3,
     EIGHT_HOURLY: 4,
   },
+  FundingType: { REGULAR: 1, SPECIAL: 2 },
   InstrumentSettlementPeriod: { PERPETUAL: 1, DAILY: 2, WEEKLY: 3, MONTHLY: 4, QUARTERLY: 5 },
   InstrumentStatus: {
     ACTIVE: 1,
