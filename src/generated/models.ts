@@ -152,6 +152,14 @@ export interface ApiAlgoOrderHistoryRequest {
   limit?: number;
   /** The cursor to indicate when to start the query from */
   cursor?: string;
+  /** The kind filter to apply. If nil, this defaults to all kinds. Otherwise, only entries matching the filter will be returned */
+  kind?: e.Kind[] | null;
+  /** The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be returned */
+  base?: string[] | null;
+  /** The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be returned */
+  quote?: string[] | null;
+  /** The status filter to apply. If nil, this defaults to all statuses. Otherwise, only entries matching the filter will be returned. A page can hold fewer than... */
+  status?: e.OrderStatus[] | null;
 }
 
 /** ApiAlgoOrderHistoryResponse. */
@@ -168,12 +176,18 @@ export interface ApiAlgoSubOrderHistoryRequest {
   sub_account_id: string;
   /** The `algo_order_id` whose sub-orders are retrieved */
   algo_order_id: string;
+  /** The limit to query for. Defaults to 500; Max 1000 */
+  limit?: number;
+  /** The cursor to indicate when to start the query from */
+  cursor?: string;
 }
 
 /** ApiAlgoSubOrderHistoryResponse. */
 export interface ApiAlgoSubOrderHistoryResponse {
   /** The sub-orders of the requested algo order */
   result: Order[] | null;
+  /** The cursor to indicate when to start the query from */
+  next: string;
 }
 
 /** ApiAuthorizedBuilder. */
@@ -1458,6 +1472,8 @@ export interface ChaseAlgoOrderMetadata {
 export interface ChaseOrderState {
   /** The number of successful re-prices of this algo order's sub-orders */
   reprice_count: number;
+  /** The limit price of the latest sub-order placed for this algo order, 0 until the first sub-order is placed */
+  last_price: Decimal;
 }
 
 /** ClientTier. */
@@ -2898,6 +2914,8 @@ export interface ApiAddIsolatedPositionMarginRequestInput {
 export interface ApiAlgoSubOrderHistoryResponseInput {
   /** The sub-orders of the requested algo order */
   result: OrderInput[] | null;
+  /** The cursor to indicate when to start the query from */
+  next: string;
 }
 
 /** Bulk create, cancel, or cancel-replace orders for a single subaccount. */

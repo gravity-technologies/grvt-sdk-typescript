@@ -347,6 +347,18 @@ function decodeApiAlgoOrderHistoryRequest(value: unknown): unknown {
   }
   if (r["limit"] === null) throw new TypeError("ApiAlgoOrderHistoryRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiAlgoOrderHistoryRequest.cursor cannot be null");
+  if (Object.hasOwn(r, "kind")) {
+    r["kind"] = c.list(r["kind"], "enum", 1, c.same);
+  }
+  if (Object.hasOwn(r, "base")) {
+    r["base"] = c.list(r["base"], "primitive", 1, c.same);
+  }
+  if (Object.hasOwn(r, "quote")) {
+    r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
+  }
+  if (Object.hasOwn(r, "status")) {
+    r["status"] = c.list(r["status"], "enum", 1, c.same);
+  }
   return r;
 }
 
@@ -362,6 +374,18 @@ function encodeApiAlgoOrderHistoryRequest(value: unknown): unknown {
   if (r["end_time"] === null) throw new TypeError("ApiAlgoOrderHistoryRequest.end_time cannot be null");
   if (r["limit"] === null) throw new TypeError("ApiAlgoOrderHistoryRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiAlgoOrderHistoryRequest.cursor cannot be null");
+  if (Object.hasOwn(r, "kind")) {
+    r["kind"] = c.list(r["kind"], "enum", 1, c.same);
+  }
+  if (Object.hasOwn(r, "base")) {
+    r["base"] = c.list(r["base"], "primitive", 1, c.same);
+  }
+  if (Object.hasOwn(r, "quote")) {
+    r["quote"] = c.list(r["quote"], "primitive", 1, c.same);
+  }
+  if (Object.hasOwn(r, "status")) {
+    r["status"] = c.list(r["status"], "enum", 1, c.same);
+  }
   return r;
 }
 
@@ -392,6 +416,8 @@ function decodeApiAlgoSubOrderHistoryRequest(value: unknown): unknown {
   if (r["sub_account_id"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.sub_account_id cannot be null");
   if (!Object.hasOwn(r, "algo_order_id")) throw new TypeError("ApiAlgoSubOrderHistoryRequest.algo_order_id is required");
   if (r["algo_order_id"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.algo_order_id cannot be null");
+  if (r["limit"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.limit cannot be null");
+  if (r["cursor"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.cursor cannot be null");
   return r;
 }
 
@@ -402,6 +428,8 @@ function encodeApiAlgoSubOrderHistoryRequest(value: unknown): unknown {
   if (r["sub_account_id"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.sub_account_id cannot be null");
   if (!Object.hasOwn(r, "algo_order_id")) throw new TypeError("ApiAlgoSubOrderHistoryRequest.algo_order_id is required");
   if (r["algo_order_id"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.algo_order_id cannot be null");
+  if (r["limit"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.limit cannot be null");
+  if (r["cursor"] === null) throw new TypeError("ApiAlgoSubOrderHistoryRequest.cursor cannot be null");
   return r;
 }
 
@@ -410,6 +438,8 @@ function decodeApiAlgoSubOrderHistoryResponse(value: unknown): unknown {
   const r = c.object(value, "ApiAlgoSubOrderHistoryResponse");
   if (!Object.hasOwn(r, "result")) throw new TypeError("ApiAlgoSubOrderHistoryResponse.result is required");
   r["result"] = c.list(r["result"], "Order", 1, decodeOrder);
+  if (!Object.hasOwn(r, "next")) throw new TypeError("ApiAlgoSubOrderHistoryResponse.next is required");
+  if (r["next"] === null) throw new TypeError("ApiAlgoSubOrderHistoryResponse.next cannot be null");
   return r;
 }
 
@@ -418,6 +448,8 @@ function encodeApiAlgoSubOrderHistoryResponse(value: unknown): unknown {
   const r = c.object(value, "ApiAlgoSubOrderHistoryResponse");
   if (!Object.hasOwn(r, "result")) throw new TypeError("ApiAlgoSubOrderHistoryResponse.result is required");
   r["result"] = c.list(r["result"], "Order", 1, encodeOrder);
+  if (!Object.hasOwn(r, "next")) throw new TypeError("ApiAlgoSubOrderHistoryResponse.next is required");
+  if (r["next"] === null) throw new TypeError("ApiAlgoSubOrderHistoryResponse.next cannot be null");
   return r;
 }
 
@@ -3603,6 +3635,9 @@ function decodeChaseOrderState(value: unknown): unknown {
   const r = c.object(value, "ChaseOrderState");
   if (!Object.hasOwn(r, "reprice_count")) throw new TypeError("ChaseOrderState.reprice_count is required");
   if (r["reprice_count"] === null) throw new TypeError("ChaseOrderState.reprice_count cannot be null");
+  if (!Object.hasOwn(r, "last_price")) throw new TypeError("ChaseOrderState.last_price is required");
+  if (r["last_price"] === null) throw new TypeError("ChaseOrderState.last_price cannot be null");
+  r["last_price"] = c.decimal(r["last_price"]);
   return r;
 }
 
@@ -3611,6 +3646,8 @@ function encodeChaseOrderState(value: unknown): unknown {
   const r = c.object(value, "ChaseOrderState");
   if (!Object.hasOwn(r, "reprice_count")) throw new TypeError("ChaseOrderState.reprice_count is required");
   if (r["reprice_count"] === null) throw new TypeError("ChaseOrderState.reprice_count cannot be null");
+  if (!Object.hasOwn(r, "last_price")) throw new TypeError("ChaseOrderState.last_price is required");
+  if (r["last_price"] === null) throw new TypeError("ChaseOrderState.last_price cannot be null");
   return r;
 }
 
@@ -7031,6 +7068,8 @@ function decodeApiAlgoSubOrderHistoryResponseInput(value: unknown): unknown {
   const r = c.object(value, "ApiAlgoSubOrderHistoryResponseInput");
   if (!Object.hasOwn(r, "result")) throw new TypeError("ApiAlgoSubOrderHistoryResponseInput.result is required");
   r["result"] = c.list(r["result"], "OrderInput", 1, decodeOrderInput);
+  if (!Object.hasOwn(r, "next")) throw new TypeError("ApiAlgoSubOrderHistoryResponseInput.next is required");
+  if (r["next"] === null) throw new TypeError("ApiAlgoSubOrderHistoryResponseInput.next cannot be null");
   return r;
 }
 
@@ -7039,6 +7078,8 @@ function encodeApiAlgoSubOrderHistoryResponseInput(value: unknown): unknown {
   const r = c.object(value, "ApiAlgoSubOrderHistoryResponseInput");
   if (!Object.hasOwn(r, "result")) throw new TypeError("ApiAlgoSubOrderHistoryResponseInput.result is required");
   r["result"] = c.list(r["result"], "OrderInput", 1, encodeOrderInput);
+  if (!Object.hasOwn(r, "next")) throw new TypeError("ApiAlgoSubOrderHistoryResponseInput.next is required");
+  if (r["next"] === null) throw new TypeError("ApiAlgoSubOrderHistoryResponseInput.next cannot be null");
   return r;
 }
 

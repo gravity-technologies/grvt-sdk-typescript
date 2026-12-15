@@ -75,6 +75,10 @@ export const SCHEMA: ModelSchema = {
     end_time: ["timestamp", 0, "end_time", true, false],
     limit: ["primitive", 0, "limit", true, false],
     cursor: ["primitive", 0, "cursor", true, false],
+    kind: ["enum", 1, "kind", true, true],
+    base: ["primitive", 1, "base", true, true],
+    quote: ["primitive", 1, "quote", true, true],
+    status: ["enum", 1, "status", true, true],
   },
   ApiAlgoOrderHistoryResponse: {
     result: ["AlgoOrder", 1, "result", false, true],
@@ -83,9 +87,12 @@ export const SCHEMA: ModelSchema = {
   ApiAlgoSubOrderHistoryRequest: {
     sub_account_id: ["primitive", 0, "sub_account_id", false, false],
     algo_order_id: ["primitive", 0, "algo_order_id", false, false],
+    limit: ["primitive", 0, "limit", true, false],
+    cursor: ["primitive", 0, "cursor", true, false],
   },
   ApiAlgoSubOrderHistoryResponse: {
     result: ["Order", 1, "result", false, true],
+    next: ["primitive", 0, "next", false, false],
   },
   ApiAuthorizedBuilder: {
     builder_account_id: ["primitive", 0, "builder_account_id", false, false],
@@ -730,6 +737,7 @@ export const SCHEMA: ModelSchema = {
   },
   ChaseOrderState: {
     reprice_count: ["primitive", 0, "reprice_count", false, false],
+    last_price: ["decimal", 0, "last_price", false, false],
   },
   ClientTier: {
     tier: ["primitive", 0, "tier", false, false],
@@ -1455,6 +1463,7 @@ export const SCHEMA: ModelSchema = {
   },
   ApiAlgoSubOrderHistoryResponseInput: {
     result: ["OrderInput", 1, "result", false, true],
+    next: ["primitive", 0, "next", false, false],
   },
   ApiBulkOrdersRequestInput: {
     sub_account_id: ["primitive", 0, "sub_account_id", false, false],

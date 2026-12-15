@@ -77,6 +77,10 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
     ["end_time", "et"],
     ["limit", "l"],
     ["cursor", "c"],
+    ["kind", "k"],
+    ["base", "b"],
+    ["quote", "q"],
+    ["status", "s"],
   ],
   ApiAlgoOrderHistoryResponse: [
     ["result", "r", "AlgoOrder"],
@@ -85,9 +89,12 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
   ApiAlgoSubOrderHistoryRequest: [
     ["sub_account_id", "sa"],
     ["algo_order_id", "ao"],
+    ["limit", "l"],
+    ["cursor", "c"],
   ],
   ApiAlgoSubOrderHistoryResponse: [
     ["result", "r", "Order"],
+    ["next", "n"],
   ],
   ApiAuthorizedBuilder: [
     ["builder_account_id", "ba"],
@@ -731,6 +738,7 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
   ],
   ChaseOrderState: [
     ["reprice_count", "rc"],
+    ["last_price", "lp"],
   ],
   ClientTier: [
     ["tier", "t"],
@@ -1453,6 +1461,7 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
   ],
   ApiAlgoSubOrderHistoryResponseInput: [
     ["result", "r", "OrderInput"],
+    ["next", "n"],
   ],
   ApiBulkOrdersRequestInput: [
     ["sub_account_id", "sa"],

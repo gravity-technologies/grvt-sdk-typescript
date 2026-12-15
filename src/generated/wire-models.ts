@@ -73,6 +73,10 @@ export interface ApiAlgoOrderHistoryRequest {
   end_time?: string;
   limit?: number;
   cursor?: string;
+  kind?: e.Kind[];
+  base?: string[];
+  quote?: string[];
+  status?: e.OrderStatus[];
 }
 export interface ApiAlgoOrderHistoryResponse {
   result?: AlgoOrder[];
@@ -81,9 +85,12 @@ export interface ApiAlgoOrderHistoryResponse {
 export interface ApiAlgoSubOrderHistoryRequest {
   sub_account_id?: string;
   algo_order_id?: string;
+  limit?: number;
+  cursor?: string;
 }
 export interface ApiAlgoSubOrderHistoryResponse {
   result?: Order[];
+  next?: string;
 }
 export interface ApiAuthorizedBuilder {
   builder_account_id?: string;
@@ -728,6 +735,7 @@ export interface ChaseAlgoOrderMetadata {
 }
 export interface ChaseOrderState {
   reprice_count?: number;
+  last_price?: string;
 }
 export interface ClientTier {
   tier?: number;
@@ -1453,6 +1461,7 @@ export interface ApiAddIsolatedPositionMarginRequestInput {
 }
 export interface ApiAlgoSubOrderHistoryResponseInput {
   result?: OrderInput[];
+  next?: string;
 }
 export interface ApiBulkOrdersRequestInput {
   sub_account_id?: string;

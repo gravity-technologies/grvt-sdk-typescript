@@ -526,6 +526,10 @@ export const ErrorCode = {
   MAX_ALGO_ORDERS_EXCEEDED: 7927,
   /** 7928 (HTTP 503): Algo orders are temporarily at capacity. Please try again later */
   ALGO_ORDER_CAPACITY_REACHED: 7928,
+  /** 7929 (HTTP 400): Either algo order ID or client order ID must be supplied */
+  INVALID_ALGO_ORDER_ID: 7929,
+  /** 7932 (HTTP 400): Algo order ID should be supplied for algo sub order history */
+  ALGO_ORDER_ID_SHOULD_BE_SUPPLIED: 7932,
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 
@@ -2348,5 +2352,19 @@ export const ERRORS: readonly ErrorInfo[] = [
     status: 503,
     message: "Algo orders are temporarily at capacity. Please try again later",
     retryable: true,
+  },
+  {
+    code: 7929,
+    name: "InvalidAlgoOrderID",
+    status: 400,
+    message: "Either algo order ID or client order ID must be supplied",
+    retryable: false,
+  },
+  {
+    code: 7932,
+    name: "AlgoOrderIDShouldBeSupplied",
+    status: 400,
+    message: "Algo order ID should be supplied for algo sub order history",
+    retryable: false,
   },
 ];
