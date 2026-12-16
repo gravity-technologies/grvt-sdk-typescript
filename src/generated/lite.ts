@@ -809,6 +809,7 @@ export const TYPES: Readonly<Record<string, readonly (readonly [string, string, 
     ["rfq_id", "ri"],
     ["counterparty_type", "ct"],
     ["fill_type", "ft"],
+    ["algo_order_id", "ao"],
   ],
   FundingAccountSummary: [
     ["main_account_id", "ma"],

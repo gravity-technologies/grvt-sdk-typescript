@@ -1608,6 +1608,8 @@ export interface Fill {
   counterparty_type?: e.RfqCounterpartyType;
   /** The kind of fill: a normal trade, a liquidation, or a settlement against GRVT */
   fill_type?: e.FillType;
+  /** The algo order this fill's order is a sub-order of. Only set for algo sub-order fills; unset otherwise */
+  algo_order_id?: string;
 }
 
 /** The funding account summary, that reports the total equity and spot balances of a funding (main) account */

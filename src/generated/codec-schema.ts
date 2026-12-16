@@ -809,6 +809,7 @@ export const SCHEMA: ModelSchema = {
     rfq_id: ["primitive", 0, "rfq_id", true, false],
     counterparty_type: ["enum", 0, "counterparty_type", true, false],
     fill_type: ["enum", 0, "fill_type", true, false],
+    algo_order_id: ["primitive", 0, "algo_order_id", true, false],
   },
   FundingAccountSummary: {
     main_account_id: ["primitive", 0, "main_account_id", false, false],

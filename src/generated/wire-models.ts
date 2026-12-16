@@ -807,6 +807,7 @@ export interface Fill {
   rfq_id?: string;
   counterparty_type?: e.RfqCounterpartyType;
   fill_type?: e.FillType;
+  algo_order_id?: string;
 }
 export interface FundingAccountSummary {
   main_account_id?: string;

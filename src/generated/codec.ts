@@ -3906,6 +3906,7 @@ function decodeFill(value: unknown): unknown {
   if (r["rfq_id"] === null) throw new TypeError("Fill.rfq_id cannot be null");
   if (r["counterparty_type"] === null) throw new TypeError("Fill.counterparty_type cannot be null");
   if (r["fill_type"] === null) throw new TypeError("Fill.fill_type cannot be null");
+  if (r["algo_order_id"] === null) throw new TypeError("Fill.algo_order_id cannot be null");
   return r;
 }
 
@@ -3966,6 +3967,7 @@ function encodeFill(value: unknown): unknown {
   if (r["rfq_id"] === null) throw new TypeError("Fill.rfq_id cannot be null");
   if (r["counterparty_type"] === null) throw new TypeError("Fill.counterparty_type cannot be null");
   if (r["fill_type"] === null) throw new TypeError("Fill.fill_type cannot be null");
+  if (r["algo_order_id"] === null) throw new TypeError("Fill.algo_order_id cannot be null");
   return r;
 }
 
