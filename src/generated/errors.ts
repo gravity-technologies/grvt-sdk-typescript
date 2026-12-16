@@ -126,6 +126,8 @@ export const ErrorCode = {
   NOTIONAL_BELOW_MINIMUM: 2066,
   /** 2067 (HTTP 400): Order below minimum notional. Please try reducing your position again with a higher price or size. */
   POSITION_CLOSING_NOTIONAL_BELOW_MINIMUM: 2067,
+  /** 2068 (HTTP 400): Order size too large */
+  ORDER_SIZE_TOO_LARGE: 2068,
   /** 2070 (HTTP 400): Liquidation Order is not supported */
   LIQUIDATION_ORDER_NOT_SUPPORTED: 2070,
   /** 2080 (HTTP 400): Insufficient margin to create order */
@@ -940,6 +942,13 @@ export const ERRORS: readonly ErrorInfo[] = [
     status: 400,
     message:
       "Order below minimum notional. Please try reducing your position again with a higher price or size.",
+    retryable: false,
+  },
+  {
+    code: 2068,
+    name: "OrderSizeTooLarge",
+    status: 400,
+    message: "Order size too large",
     retryable: false,
   },
   {
