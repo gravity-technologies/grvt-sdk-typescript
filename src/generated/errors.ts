@@ -94,6 +94,8 @@ export const ErrorCode = {
   MARKET_ORDER_WITH_LIMIT_PRICE: 2020,
   /** 2021 (HTTP 400): Limit Order must always be supplied with a limit price */
   LIMIT_ORDER_WITHOUT_LIMIT_PRICE: 2021,
+  /** 2022 (HTTP 400): Order price too large */
+  ORDER_PRICE_TOO_LARGE: 2022,
   /** 2030 (HTTP 400): Orderbook Orders must have a TimeInForce of GTT/IOC/FOK */
   INVALID_TIME_IN_FORCE_ORDERBOOK: 2030,
   /** 2031 (HTTP 400): RFQ Orders must have a TimeInForce of GTT/AON/IOC/FOK */
@@ -828,6 +830,13 @@ export const ERRORS: readonly ErrorInfo[] = [
     name: "LimitOrderWithoutLimitPrice",
     status: 400,
     message: "Limit Order must always be supplied with a limit price",
+    retryable: false,
+  },
+  {
+    code: 2022,
+    name: "OrderPriceTooLarge",
+    status: 400,
+    message: "Order price too large",
     retryable: false,
   },
   {
