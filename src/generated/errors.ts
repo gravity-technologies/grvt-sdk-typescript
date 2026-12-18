@@ -426,6 +426,8 @@ export const ErrorCode = {
   VAULT_INVEST_ALREADY_EXECUTED: 7028,
   /** 7035 (HTTP 400): Spot transfers are not enabled, so only the funding account or the futures wallet of a trading account, in USDT, can pay this investment. */
   VAULT_INVEST_SOURCE_NEEDS_SPOT_TRANSFERS: 7035,
+  /** 7041 (HTTP 400): The vault invest or redeem amount is invalid. */
+  VAULT_AMOUNT_INVALID: 7041,
   /** 7100 (HTTP 500): Unknown transaction type */
   UNKNOWN_TRANSACTION_TYPE: 7100,
   /** 7101 (HTTP 400): Transfer account not found */
@@ -2000,6 +2002,13 @@ export const ERRORS: readonly ErrorInfo[] = [
     status: 400,
     message:
       "Spot transfers are not enabled, so only the funding account or the futures wallet of a trading account, in USDT, can pay this investment.",
+    retryable: false,
+  },
+  {
+    code: 7041,
+    name: "VaultAmountInvalid",
+    status: 400,
+    message: "The vault invest or redeem amount is invalid.",
     retryable: false,
   },
   {
