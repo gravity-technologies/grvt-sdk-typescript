@@ -247,6 +247,7 @@ export interface ApiFundingRate {
   funding_rate_long_apr_pct?: string;
   funding_rate_short_apr_pct?: string;
   funding_multiplier?: number;
+  funding_type?: e.FundingType;
 }
 export interface ApiFundingRateRequest {
   instrument?: string;
@@ -255,6 +256,7 @@ export interface ApiFundingRateRequest {
   limit?: number;
   cursor?: string;
   agg_type?: e.FundingRateAggregationType;
+  funding_types?: e.FundingType[];
 }
 export interface ApiFundingRateResponse {
   result?: ApiFundingRate[];

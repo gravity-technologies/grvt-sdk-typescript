@@ -1197,6 +1197,8 @@ function decodeApiFundingRate(value: unknown): unknown {
     r["funding_rate_short_apr_pct"] = c.decimal(r["funding_rate_short_apr_pct"]);
   }
   if (r["funding_multiplier"] === null) throw new TypeError("ApiFundingRate.funding_multiplier cannot be null");
+  if (!Object.hasOwn(r, "funding_type")) throw new TypeError("ApiFundingRate.funding_type is required");
+  if (r["funding_type"] === null) throw new TypeError("ApiFundingRate.funding_type cannot be null");
   return r;
 }
 
@@ -1216,6 +1218,8 @@ function encodeApiFundingRate(value: unknown): unknown {
   if (r["funding_rate_long_apr_pct"] === null) throw new TypeError("ApiFundingRate.funding_rate_long_apr_pct cannot be null");
   if (r["funding_rate_short_apr_pct"] === null) throw new TypeError("ApiFundingRate.funding_rate_short_apr_pct cannot be null");
   if (r["funding_multiplier"] === null) throw new TypeError("ApiFundingRate.funding_multiplier cannot be null");
+  if (!Object.hasOwn(r, "funding_type")) throw new TypeError("ApiFundingRate.funding_type is required");
+  if (r["funding_type"] === null) throw new TypeError("ApiFundingRate.funding_type cannot be null");
   return r;
 }
 
@@ -1235,6 +1239,9 @@ function decodeApiFundingRateRequest(value: unknown): unknown {
   if (r["limit"] === null) throw new TypeError("ApiFundingRateRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiFundingRateRequest.cursor cannot be null");
   if (r["agg_type"] === null) throw new TypeError("ApiFundingRateRequest.agg_type cannot be null");
+  if (Object.hasOwn(r, "funding_types")) {
+    r["funding_types"] = c.list(r["funding_types"], "enum", 1, c.same);
+  }
   return r;
 }
 
@@ -1248,6 +1255,9 @@ function encodeApiFundingRateRequest(value: unknown): unknown {
   if (r["limit"] === null) throw new TypeError("ApiFundingRateRequest.limit cannot be null");
   if (r["cursor"] === null) throw new TypeError("ApiFundingRateRequest.cursor cannot be null");
   if (r["agg_type"] === null) throw new TypeError("ApiFundingRateRequest.agg_type cannot be null");
+  if (Object.hasOwn(r, "funding_types")) {
+    r["funding_types"] = c.list(r["funding_types"], "enum", 1, c.same);
+  }
   return r;
 }
 

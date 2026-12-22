@@ -500,6 +500,8 @@ export interface ApiFundingRate {
   funding_rate_short_apr_pct?: Decimal;
   /** Stable perps only: days of funding the charge covered, 3 on the triple day, else 1. Absent for other kinds. */
   funding_multiplier?: number;
+  /** REGULAR for the funding interval's rate; SPECIAL for a special funding (a dividend). Per unit, a SPECIAL row pays `funding_rate / 100 x mark_price`, signed... */
+  funding_type: e.FundingType;
 }
 
 /** Lookup the historical funding rate of a perpetual future. */
@@ -516,6 +518,8 @@ export interface ApiFundingRateRequest {
   cursor?: string;
   /** Aggregation method for historical funding rate observations. Defaults to using the instrument-specific funding interval. */
   agg_type?: e.FundingRateAggregationType;
+  /** Which funding records to return, newest first in one list. Defaults to REGULAR. SPECIAL (dividends) has no aggregation, so it is only allowed with... */
+  funding_types?: e.FundingType[] | null;
 }
 
 /** ApiFundingRateResponse. */

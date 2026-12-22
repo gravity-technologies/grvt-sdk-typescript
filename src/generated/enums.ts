@@ -198,7 +198,7 @@ export type FundingRateAggregationType =
   | (typeof FundingRateAggregationType)[keyof typeof FundingRateAggregationType]
   | (string & {});
 
-/** Kind of a funding payment record */
+/** Kind of a funding record: regular funding, or special funding (a dividend) */
 export const FundingType = {
   /** Regular funding for the funding interval */
   REGULAR: "REGULAR",

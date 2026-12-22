@@ -249,6 +249,7 @@ export const SCHEMA: ModelSchema = {
     funding_rate_long_apr_pct: ["decimal", 0, "funding_rate_long_apr_pct", true, false],
     funding_rate_short_apr_pct: ["decimal", 0, "funding_rate_short_apr_pct", true, false],
     funding_multiplier: ["primitive", 0, "funding_multiplier", true, false],
+    funding_type: ["enum", 0, "funding_type", false, false],
   },
   ApiFundingRateRequest: {
     instrument: ["primitive", 0, "instrument", false, false],
@@ -257,6 +258,7 @@ export const SCHEMA: ModelSchema = {
     limit: ["primitive", 0, "limit", true, false],
     cursor: ["primitive", 0, "cursor", true, false],
     agg_type: ["enum", 0, "agg_type", true, false],
+    funding_types: ["enum", 1, "funding_types", true, true],
   },
   ApiFundingRateResponse: {
     result: ["ApiFundingRate", 1, "result", false, true],
